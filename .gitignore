@@ -1,0 +1,27 @@
+# Harness — arquivos pessoais
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.pfx
+*.p12
+*.key
+.ssh/
+storage/certs/
+
+# Sistema
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# /bootstrap deve adicionar entradas específicas da stack abaixo
+# (node_modules/, vendor/, __pycache__/, target/, dist/, build/, etc.)

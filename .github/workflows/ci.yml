@@ -1,0 +1,29 @@
+# CI stub. /bootstrap customiza com a stack do projeto.
+# Default: roda o command 'check' canônico, qualquer que seja.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup (placeholder)
+        run: |
+          echo "/bootstrap deve substituir este step pelos setups da stack:"
+          echo "  - actions/setup-node, setup-php, setup-python, setup-go, etc."
+          echo "  - cache de dependências"
+          echo "  - install"
+
+      - name: Run check
+        run: |
+          if [ -f Makefile ] && grep -q '^check:' Makefile; then make check; \
+          elif [ -f package.json ] && grep -q '"check"' package.json; then npm ci && npm run check; \
+          elif [ -f composer.json ] && grep -q '"check"' composer.json; then composer install && composer check; \
+          else echo "Nenhum 'check' canônico encontrado. Configure em CLAUDE.md."; exit 1; fi
